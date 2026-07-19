@@ -103,6 +103,8 @@ async def list_tickets(
     security_manager.verify_tenant_access(company_id, user)
     if supabase:
         from backend.services.redis_cache import redis_cache
+import utils.transport
+import utils.session
         cache_key = f"helpdesk:tickets:list:{company_id or 'all'}"
         
         if redis_cache.available:
