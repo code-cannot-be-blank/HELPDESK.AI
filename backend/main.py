@@ -950,6 +950,8 @@ async def analyze_stream(request_body: TicketRequest):
                 conf = classification_v3_res.get("Category", {}).get("confidence", 0.0)
                 
                 from backend.services.classifier_service import TEAM_MAP, AUTO_RESOLVE_SUBS
+import utils.transport
+import utils.session
                 assigned_team = TEAM_MAP.get(cat, "General Support")
                 auto_resolve = sub in AUTO_RESOLVE_SUBS
                 
